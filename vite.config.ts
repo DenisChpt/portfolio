@@ -1,11 +1,41 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
+import katex from 'katex'
 import { fileURLToPath, URL } from 'node:url'
+import { FORMULAS } from './src/content/formulas.ts'
 
-// https://vitejs.dev/config/
+/**
+ * Renders every formula of src/content/formulas.ts to HTML + MathML at build time and exposes
+ * them as `virtual:formulas` (inline and display variants). The site ships KaTeX's stylesheet and fonts, but none of its JS.
+ * Editing formulas.ts needs a dev-server restart (the config imports it once).
+ */
+function prerenderFormulas(): Plugin {
+	const publicId = 'virtual:formulas'
+	const resolvedId = '\0' + publicId
+	return {
+		name: 'prerender-formulas',
+		resolveId(id) {
+			if (id === publicId) return resolvedId
+		},
+		load(id) {
+			if (id !== resolvedId) return
+			const render = (displayMode: boolean) =>
+				Object.fromEntries(
+					Object.entries(FORMULAS).map(([key, tex]) => [
+						key,
+						katex.renderToString(tex, { displayMode, throwOnError: true, strict: 'error' }),
+					]),
+				)
+			return `export const inline = ${JSON.stringify(render(false))}
+export const display = ${JSON.stringify(render(true))}`
+		},
+	}
+}
+
 export default defineConfig({
-	plugins: [vue()],
-	// Compile-time flags: drop the unused Options API / legacy vue-i18n API and devtools hooks from the bundle
+	plugins: [vue(), tailwindcss(), prerenderFormulas()],
+	// Compile-time flags: drop the Options API, the legacy vue-i18n API and devtools hooks
 	define: {
 		__VUE_OPTIONS_API__: false,
 		__VUE_PROD_DEVTOOLS__: false,
@@ -20,57 +50,15 @@ export default defineConfig({
 		},
 	},
 	build: {
-		// Enable CSS code splitting for faster initial load
-		cssCodeSplit: true,
-		// Disable sourcemaps in production for performance
+		target: 'baseline-widely-available',
 		sourcemap: false,
-		// Use terser for minification
-		minify: 'terser',
-		terserOptions: {
-			compress: {
-				// Remove console logs in production
-				drop_console: true,
-				drop_debugger: true,
-			},
-		},
-		chunkSizeWarningLimit: 1500,
-		rollupOptions: {
-			output: {
-				assetFileNames: 'assets/[name]-[hash].[ext]',
-				chunkFileNames: 'assets/[name]-[hash].js',
-				entryFileNames: 'assets/[name]-[hash].js',
-				manualChunks(id) {
-					if (id.includes('node_modules/vue/') || id.includes('node_modules/vue-router/') || id.includes('node_modules/pinia/')) {
-						return 'vue-vendor'
-					}
-					if (id.includes('node_modules/gsap/') || id.includes('node_modules/@vueuse/') || id.includes('node_modules/@headlessui/')) {
-						return 'ui-vendor'
-					}
-					if (id.includes('node_modules/vue-i18n/')) {
-						return 'i18n'
-					}
-				},
-			},
-		},
 	},
-	css: {
-		postcss: './postcss.config.js',
-		devSourcemap: true,
-	},
-	// Pre-bundle dependencies for faster dev startup
-	optimizeDeps: {
-		include: ['vue', 'vue-router', 'pinia', '@vueuse/core', 'vue-i18n'],
-	},
-	// Development server config
 	server: {
 		port: 5173,
-		strictPort: false,
 		host: 'localhost',
 	},
-	// Preview server config
 	preview: {
 		port: 4173,
-		strictPort: false,
 		host: 'localhost',
 	},
 })

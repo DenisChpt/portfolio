@@ -1,163 +1,210 @@
 {
+	"meta": {
+		"title": "Denis Chaput — Engenheiro em matemática e computação",
+		"description": "Denis Chaput, engenheiro em matemática e computação. Solvers de EDP em GPU, otimização em variedades, análise topológica de dados e ferramentas de produção de software.",
+		"pageTitle": "{page} — Denis Chaput"
+	},
+	"a11y": {
+		"skip": "Pular para o conteúdo",
+		"mainNav": "Navegação principal",
+		"language": "Idioma",
+		"toDark": "Mudar para o tema escuro",
+		"toLight": "Mudar para o tema claro",
+		"home": "Denis Chaput, página inicial"
+	},
 	"nav": {
-		"home": "Início",
-		"about": "Sobre",
 		"projects": "Projetos",
+		"about": "Sobre",
 		"contact": "Contato"
 	},
-	"home": {
-		"title": "Bem-vindo ao Meu Portfólio",
-		"subtitle": "Engenheiro de Matemática e Informática",
-		"passion": "Especializado em otimização matemática, inteligência artificial e desenvolvimento de soluções inovadoras.",
-		"terminal": {
-			"commandWhoAmI": "whoami",
-			"developerInfo": "Denis Chaput • Engenheiro de Matemática e Informática • Thales",
-			"commandSkills": "skills --list"
-		},
-		"viewProjects": "Ver Projetos",
-		"contactMe": "Entre em Contato",
-		"featuredProjects": "Projetos em Destaque"
+	"status": {
+		"in-progress": "em andamento",
+		"active": "ativo",
+		"completed": "concluído",
+		"archived": "arquivado"
 	},
-	"about": {
-		"title": "Sobre mim",
-		"description": "Engenheiro graduado apaixonado por matemática, ciência da computação e resolução de desafios complexos.",
-		"experience": "Experiência profissional",
-		"personalInfo": "Descrição",
-		"profile": "Perfil",
-		"currentPosition": "Posição Atual",
-		"location": "Localização",
-		"education": "Educação",
-		"technologies": "Tecnologias",
-		"programmingLanguages": "Linguagens de programação",
-		"skillLevels": {
-			"expert": "Especialista",
-			"advanced": "Avançado",
-			"intermediate": "Intermediário",
-			"beginner": "Noções"
-		},
-		"educationItems": [
-			{
-				"institution": "Polytech Paris-Saclay",
-				"degree": "Diploma de Engenharia - Ciência da Computação e Engenharia Matemática",
-				"period": "2022 - 2025",
-				"description": "Engenharia da Computação e Matemática. Programa de estudos e trabalho na Thales."
-			},
-			{
-				"institution": "Estudo Independente",
-				"degree": "Matemática Aplicada & Inteligência Artificial",
-				"period": "2023 - 2025",
-				"description": "Formação autodidacta aprofundada em matemática aplicada, aprendizado de máquina e inteligência artificial."
-			}
-		],
-		"experienceItems": [
-			{
-				"company": "Thales Land & Air Systems",
-				"role": "Aprendiz Engenheiro Desenvolvedor CI/CD",
-				"period": "Set 2023 - Ago 2025",
-				"description": "Projeto e implementação de uma nova cadeia de produção de software modular substituindo a solução legada para gerenciar projetos multi-milhões de linhas."
-			},
-			{
-				"company": "Thales Romania",
-				"role": "Estagiário Desenvolvedor de Cibersegurança",
-				"period": "Junho 2025 - Ago 2025",
-				"description": "Desenvolvimento de uma API REST local integrando um LLM para análise automática de relatórios de segurança, em conformidade com os requisitos C3."
-			}
-		]
+	"context": {
+		"personal": "Projeto pessoal",
+		"thales": "Thales"
+	},
+	"home": {
+		"kicker": "Engenheiro · matemática e computação · Paris",
+		"lede": "Concebo software numérico: solvers de equações diferenciais parciais em GPU, otimização em variedades, análise topológica de dados. Na Thales, reconstruí a cadeia de produção de software de projetos com vários milhões de linhas.",
+		"ctaProjects": "Ver os projetos",
+		"ctaContact": "Entrar em contato",
+		"figureLabel": "Mapa de isotermas de uma placa aquecida",
+		"figureCaption": "A equação do calor {formula}, resolvida em tempo real por diferenças finitas. Passe o ponteiro sobre a placa, ou toque nela, para adicionar calor.",
+		"figureCaptionStatic": "Isotermas de uma placa aquecida: a equação do calor {formula}, resolvida por diferenças finitas.",
+		"work": "Trabalhos selecionados",
+		"allProjects": "Todos os projetos",
+		"background": "Trajetória",
+		"aboutMore": "Saiba mais sobre mim",
+		"contact": "Contato",
+		"contactLead": "Perguntas, colaborações, oportunidades: a forma mais simples é um e-mail. Você também pode usar o {form}.",
+		"contactForm": "formulário de contato"
 	},
 	"projects": {
-		"title": "Meus Projetos",
-		"description": "Explore meus projetos profissionais e pessoais",
-		"searchPlaceholder": "Buscar projetos...",
-		"noResults": "Nenhum projeto encontrado com seus critérios.",
-		"clearFilters": "Limpar Filtros",
-		"viewProject": "Ver Projeto",
-		"viewLiveDemo": "Ver Demo",
-		"viewSource": "Ver Código Fonte",
-		"technologiesUsed": "Tecnologias utilizadas",
-		"projectStatus": "Status do projeto",
-		"projectOverview": "Visão geral do projeto",
-		"status": {
-			"active": "Ativo",
-			"completed": "Concluído",
-			"in-progress": "Em Progresso",
-			"archived": "Arquivado",
-			"maintenance": "Manutenção"
+		"title": "Projetos",
+		"lede": "Do código de pesquisa numérica às ferramentas industriais: projetos pessoais de código aberto e trabalhos realizados na Thales.",
+		"searchLabel": "Buscar",
+		"searchPlaceholder": "Nome, tema, tecnologia…",
+		"filterLabel": "Tecnologia",
+		"results": "Resultados: {n}",
+		"clear": "Limpar filtros",
+		"noResults": "Nenhum projeto corresponde a esses filtros.",
+		"groups": {
+			"personal": "Projetos pessoais · código aberto",
+			"thales": "Projetos industriais · Thales"
 		},
-		"items": [
-			{
-				"id": 8,
-				"title": "Fluxion - Solucionador GPU para EDP",
-				"description": "Solucionador de EDP GPU-first em Rust com caminho crítico sem alocações e seleção automática de backend. Suporta backends CUDA, ROCm, wgpu e CPU com solucionadores implícitos/explícitos avançados.",
-				"longDescription": "Fluxion é um solucionador de equações diferenciais parciais de alto desempenho escrito em Rust, projetado para computação GPU-first. Possui um caminho crítico sem alocações com dispatch por enum para desempenho máximo. O solucionador suporta múltiplos backends (CUDA, ROCm, wgpu via shaders de computação WGSL, e CPU via faer+rayon) com cadeia de fallback automática. Inclui métodos de passo temporal explícitos (Euler avante, RK2/RK4, SSP), solucionadores implícitos (Crank-Nicolson, BDF, IMEX), solucionadores lineares de Krylov (CG, BiCGSTAB, GMRES) e pré-condicionamento multigrid. Os kernels GPU processam operações de stencil, reduções com soma de Kahan e operações de cálculo fusionadas."
+		"items": {
+			"fluxion": {
+				"title": "Fluxion",
+				"kind": "Solver de equações diferenciais parciais em GPU",
+				"summary": "Um solver de EDP pensado para GPU, escrito em Rust, com seleção automática de backend entre CUDA, ROCm, wgpu e CPU.",
+				"description": "Fluxion é um solver de equações diferenciais parciais projetado para GPU desde o início. Seu caminho crítico não faz nenhuma alocação de memória e realiza o despacho por meio de enums. Quatro backends são suportados — CUDA, ROCm, wgpu (compute shaders WGSL) e CPU (faer e rayon) — com uma cadeia de fallback automática. Na parte numérica: integração temporal explícita (Euler explícito, RK2, RK4, SSP), esquemas implícitos (Crank–Nicolson, BDF, IMEX), solvers de Krylov (CG, BiCGSTAB, GMRES) e pré-condicionamento multigrid. Os kernels de GPU tratam estênceis, reduções com soma de Kahan e operações fundidas.",
+				"figure": "Isotermas de uma placa aquecida, calculadas no seu navegador com um esquema explícito de diferenças finitas. O Fluxion resolve esse tipo de problema em GPU, em escala muito maior. Passe o ponteiro sobre a placa para adicionar calor."
 			},
-			{
-				"id": 1,
-				"title": "Cadeia de Produção CI/CD Modular",
-				"description": "Nova cadeia de produção de software modular substituindo a solução legada. Arquitetura Python permitindo compilação paralela, produção incremental e melhor autonomia das ferramentas de CI.",
-				"longDescription": "Durante meu estágio na Thales, projetei e implementei uma cadeia de produção CI/CD modular que substitui a solução legada. Esta nova arquitetura Python permite paralelização de builds, gerenciamento otimizado de dependências por SO/arquitetura e melhora a autonomia das ferramentas de integração contínua. O sistema gerencia projetos de grande escala com rastreabilidade completa e suporte multiplataforma. Resultados: melhoria significativa nos tempos de compilação, com ganhos de 20% a 80% dependendo do modo de execução."
+			"synaplex": {
+				"title": "Synaplex",
+				"kind": "Análise topológica de dados para redes neurais",
+				"summary": "Um motor de TDA em Rust com bindings para Python: homologia persistente de espaços de ativação, matrizes de pesos e paisagens de perda.",
+				"description": "O Synaplex aplica a análise topológica de dados a redes neurais. Escrito em Rust e exposto ao Python via PyO3, ele calcula a homologia persistente por meio da cohomologia, constrói complexos de Vietoris–Rips e analisa espaços de ativação, matrizes de pesos e paisagens de perda. Sua velocidade vem de uma codificação combinatória dos simplexos, do paralelismo com Rayon e de algoritmos mantidos tão simples quanto o problema permite.",
+				"figure": "À esquerda: uma amostra ruidosa de um círculo e seu complexo de Vietoris–Rips em uma dada escala. À direita: seu código de barras de persistência, calculado no seu navegador. As barras H₀ curtas são ruído; a barra H₁ longa é o buraco do círculo."
 			},
-			{
-				"id": 2,
-				"title": "RiemannOpt - Biblioteca de Otimização Riemanniana",
-				"description": "Biblioteca Rust de alta performance para otimização em variedades riemannianas. Implementação de algoritmos de descida de gradiente geodésica e retração para aprendizado de máquina.",
-				"longDescription": "RiemannOpt é uma biblioteca de otimização desenvolvida em Rust, especializada em métodos de otimização em variedades riemannianas. Implementa algoritmos de ponta como descida de gradiente riemanniana, métodos de retração e transporte paralelo. A biblioteca oferece performance excepcional graças ao Rust e encontra aplicações em aprendizado de máquina, visão computacional e processamento de sinais. Inclui otimizações para variedades de Grassmann, Stiefel e matrizes SPD."
+			"riemannopt": {
+				"title": "RiemannOpt",
+				"kind": "Otimização em variedades riemannianas",
+				"summary": "Uma biblioteca Rust de otimização em variedades: descida de gradiente riemanniana, retrações e transporte paralelo nas variedades de Stiefel, de Grassmann e SPD.",
+				"description": "RiemannOpt é uma biblioteca Rust para problemas de otimização cujas variáveis pertencem a uma variedade, e não a um espaço vetorial plano. Ela implementa a descida de gradiente riemanniana, retrações e transporte paralelo, com suporte dedicado às variedades de Stiefel e de Grassmann e às matrizes simétricas definidas positivas. As aplicações incluem aprendizado de máquina, visão computacional e processamento de sinais.",
+				"figure": "Descida de gradiente riemanniana na esfera unitária, minimizando f(x) = xᵀAx. Cada passo segue o gradiente projetado no plano tangente; em seguida, uma retração traz o ponto de volta à esfera. Os iterados convergem para um autovetor de A."
 			},
-			{
-				"id": 3,
-				"title": "MinePP - Clone do Minecraft em C++",
-				"description": "Motor de jogo voxel desenvolvido do zero em C++ moderno com OpenGL. Geração procedural de terreno, sistema de chunks otimizado e motor físico personalizado.",
-				"longDescription": "MinePP é um clone do Minecraft desenvolvido inteiramente em C++ moderno (C++20), usando OpenGL para renderização 3D. O projeto implementa um sistema de chunks com frustum culling, geração procedural de terreno via ruído de Perlin, motor físico personalizado com detecção de colisão AABB e sistema de iluminação dinâmica. A arquitetura é projetada para ser extensível com um sistema ECS (Entity Component System) e suporta multithreading para geração de terreno."
+			"wazuh-ai-assistant": {
+				"title": "Wazuh AI Assistant",
+				"kind": "API de cibersegurança com um LLM on-premise",
+				"summary": "Uma API REST on-premise que resume relatórios de segurança do Wazuh com um modelo de linguagem hospedado localmente, sob restrições de segurança C3.",
+				"description": "Desenvolvida durante meu estágio na Thales Romênia. A API analisa e resume relatórios de segurança do Wazuh com um modelo de linguagem executado inteiramente on-premise. O serviço é conteinerizado com Docker e suporta vários modelos (TinyLlama, Qwen, Mistral 7B). O Redis armazena os resultados em cache, o PostgreSQL guarda as contas, o Qdrant fornece busca vetorial nas CVEs e o Nginx faz a terminação TLS. O serviço como um todo atende aos requisitos de segurança C3.",
+				"figure": "Arquitetura do serviço. Todos os componentes, incluindo o modelo de linguagem, são executados on-premise; o Qdrant busca as CVEs por similaridade vetorial."
 			},
-			{
-				"id": 4,
-				"title": "Wazuh AI Assistant - API de Cibersegurança",
-				"description": "API REST on-premise integrando um LLM para sintetizar relatórios do Wazuh. Solução containerizada respeitando restrições de segurança C3 com suporte multi-modelos.",
-				"longDescription": "Desenvolvido durante meu estágio na Romênia na Thales, este projeto consiste em uma API REST segura permitindo análise e síntese automática de relatórios de segurança do Wazuh via LLM hospedado localmente. A solução, totalmente containerizada com Docker, suporta múltiplos modelos (TinyLlama, Qwen, Mistral 7B) e integra cache Redis para otimização de performance. A arquitetura inclui PostgreSQL para gerenciamento de contas, Qdrant para busca vetorial em CVEs e Nginx para terminação TLS. Conforme com requisitos de segurança C3."
+			"ci-cd-chain": {
+				"title": "Cadeia de CI/CD modular",
+				"kind": "Produção de software para projetos com vários milhões de linhas",
+				"summary": "Uma cadeia de produção modular que substituiu a cadeia legada na Thales: builds paralelos, produção incremental, compilação de 20 a 80% mais rápida.",
+				"description": "Durante minha aprendizagem em alternância na Thales Land & Air Systems, projetei e implementei uma cadeia modular de produção de software para substituir a solução legada. Escrita em Python, ela paraleliza os builds, gerencia as dependências por sistema operacional e por arquitetura, e depende menos das próprias ferramentas de CI. Ela processa projetos de vários milhões de linhas, com rastreabilidade completa e suporte multiplataforma. Os tempos de compilação foram reduzidos de 20 a 80%, dependendo do modo de execução."
 			},
-			{
-				"id": 5,
-				"title": "Synaplex - Motor TDA para Redes Neurais",
-				"description": "Motor de Análise Topológica de Dados de alta performance para redes neurais, escrito em Rust com bindings Python. Algoritmos otimizados para cálculo de homologia persistente e análise de redes neurais.",
-				"longDescription": "Synaplex é um motor de Análise Topológica de Dados (TDA) de alta performance projetado para analisar redes neurais. Escrito em Rust com bindings Python via PyO3, fornece algoritmos otimizados para cálculo de homologia persistente por coomologia, construção de complexos simpliciais de Vietoris-Rips e análise topológica de redes neurais (espaços de ativação, matrizes de pesos, paisagens de perda). O sistema enfatiza eficiência através de codificação combinatória, processamento paralelo com Rayon e algoritmos otimizados que evitam complexidade desnecessária."
+			"minepp": {
+				"title": "MinePP",
+				"kind": "Motor de voxels em C++",
+				"summary": "Um motor de jogo de voxels escrito do zero em C++20 e OpenGL: terreno procedural, chunks com frustum culling, física própria.",
+				"description": "MinePP é um motor de voxels inspirado no Minecraft, escrito do zero em C++ moderno (C++20) com OpenGL. O terreno é gerado proceduralmente a partir de ruído de Perlin e dividido em chunks com frustum culling. Ele tem seu próprio motor de física, com detecção de colisões AABB, e um sistema de iluminação dinâmica. A arquitetura é baseada em entity–component–system e gera o terreno em várias threads."
 			},
-			{
-				"id": 6,
-				"title": "Portfólio Pessoal",
-				"description": "Site portfólio moderno desenvolvido com Vue 3 e TypeScript. Design responsivo, animações fluidas e suporte multilíngue.",
-				"longDescription": "Portfólio pessoal desenvolvido com as mais recentes tecnologias web. Usa Vue 3 com Composition API, TypeScript para tipagem forte e Pinia para gerenciamento de estado. O design é totalmente responsivo com Tailwind CSS, inclui animações personalizadas e suporte multilíngue (i18n) para 6 idiomas. Otimizado para performance com lazy loading e code splitting."
+			"portfolio": {
+				"title": "Este site",
+				"kind": "Vue 3 e TypeScript",
+				"summary": "O site que você está lendo: fórmulas compostas na compilação, figuras calculadas em tempo real, seis idiomas, incluindo o árabe da direita para a esquerda.",
+				"description": "Construído com Vue 3, TypeScript, Tailwind CSS e Vite. As fórmulas são compostas com KaTeX na compilação, de modo que nenhuma biblioteca matemática é enviada ao navegador. As figuras vêm de cálculos reais: a placa da página inicial resolve a equação do calor, e o código de barras do Synaplex é um cálculo real de homologia persistente. O site está disponível em seis idiomas, incluindo o árabe com layout da direita para a esquerda, segue o tema claro ou escuro do sistema e respeita a configuração de movimento reduzido."
 			}
+		}
+	},
+	"project": {
+		"back": "Todos os projetos",
+		"status": "Status",
+		"context": "Contexto",
+		"stack": "Tecnologias",
+		"source": "Código-fonte",
+		"equation": "Equação central",
+		"figure": "Fig.",
+		"previous": "Anterior",
+		"next": "Próximo"
+	},
+	"about": {
+		"title": "Sobre",
+		"lede": "Engenheiro formado pela Polytech Paris-Saclay (turma de 2025), com dois anos de aprendizagem em alternância na Thales. Trabalho na interseção entre a matemática aplicada e a engenharia de software: métodos numéricos, otimização e as ferramentas que compilam e entregam o código.",
+		"facts": {
+			"title": "Título",
+			"titleValue": "Engenheiro em matemática e computação",
+			"basedIn": "Localização",
+			"basedInValue": "Paris, França"
+		},
+		"experienceTitle": "Experiência",
+		"educationTitle": "Formação",
+		"languagesTitle": "Linguagens",
+		"languagesNote": "Níveis autoavaliados. Cada linguagem lista os projetos que a utilizam.",
+		"fieldsTitle": "Áreas",
+		"present": "atual",
+		"levels": {
+			"expert": "especialista",
+			"advanced": "avançado",
+			"intermediate": "intermediário",
+			"beginner": "iniciante"
+		},
+		"experience": {
+			"thalesLas": {
+				"role": "Engenheiro desenvolvedor de CI/CD",
+				"type": "Aprendizagem",
+				"description": "Concepção e implementação de uma nova cadeia modular de produção de software, em substituição à solução legada, para projetos de vários milhões de linhas."
+			},
+			"thalesRomania": {
+				"role": "Desenvolvedor de cibersegurança",
+				"type": "Estágio",
+				"description": "Desenvolvimento de uma API REST on-premise que usa um modelo de linguagem para analisar automaticamente relatórios de segurança, em conformidade com os requisitos C3."
+			}
+		},
+		"education": {
+			"polytech": {
+				"degree": "Diploma de engenharia — Ciência da computação e engenharia matemática",
+				"description": "Engenharia de computação e engenharia matemática, em regime de alternância entre estudo e trabalho com a Thales."
+			},
+			"selfStudy": {
+				"institution": "Estudo independente",
+				"degree": "Matemática aplicada e inteligência artificial",
+				"description": "Estudo autodidata aprofundado de matemática aplicada, aprendizado de máquina e inteligência artificial."
+			}
+		},
+		"fields": [
+			"Equações diferenciais parciais e métodos numéricos",
+			"Otimização em variedades riemannianas",
+			"Análise topológica de dados",
+			"Computação em GPU",
+			"CI/CD industrial",
+			"Modelos de linguagem on-premise e segurança"
 		]
 	},
 	"contact": {
-		"title": "Entre em Contato",
-		"subtitle": "Sinta-se à vontade para entrar em contato comigo para qualquer pergunta, oportunidades de colaboração ou apenas para dizer olá!",
-		"getInTouchTitle": "Entre em Contato",
-		"getInTouch": "Responderei o mais rápido possível.",
-		"emailLabel": "Email",
-		"locationLabel": "Localização",
-		"locationValue": "Paris, França",
-		"connectWithMe": "Conecte-se Comigo",
-		"sendMessageTitle": "Envie-me uma Mensagem",
-		"name": "Nome",
-		"namePlaceholder": "Seu nome",
+		"title": "Contato",
+		"lede": "Perguntas, colaborações ou oportunidades: escreva para mim diretamente ou use o formulário. Responderei assim que possível.",
 		"email": "E-mail",
-		"emailPlaceholder": "seu.email{'@'}exemplo.com",
+		"location": "Localização",
+		"locationValue": "Paris, França",
+		"copy": "Copiar",
+		"copied": "Copiado",
+		"formTitle": "Enviar uma mensagem",
+		"name": "Nome",
+		"emailField": "Seu e-mail",
 		"message": "Mensagem",
-		"messagePlaceholder": "Sua mensagem...",
-		"send": "Enviar Mensagem",
-		"sending": "Enviando...",
-		"messageSent": "Mensagem enviada com sucesso!",
+		"honeypot": "Deixe este campo vazio",
+		"send": "Enviar",
+		"sending": "Enviando…",
+		"successTitle": "Mensagem enviada.",
+		"successText": "Obrigado. Responderei para o endereço que você informou.",
+		"another": "Escrever outra mensagem",
 		"errors": {
-			"invalidName": "Por favor, insira um nome válido (pelo menos 2 caracteres)",
-			"invalidEmail": "Por favor, insira um endereço de e-mail válido",
-			"invalidMessage": "Por favor, insira uma mensagem (pelo menos 5 caracteres)",
-			"contactDisabledDev": "O formulário de contato funciona apenas em produção.",
-			"serviceUnavailable": "O serviço de contato está temporariamente indisponível. Tente novamente.",
-			"sendFailed": "Falha ao enviar mensagem. Tente novamente.",
-			"unknownError": "Ocorreu um erro inesperado. Tente novamente."
+			"invalidName": "Informe seu nome (pelo menos 2 caracteres).",
+			"invalidEmail": "Informe um endereço de e-mail válido.",
+			"invalidMessage": "Escreva uma mensagem (pelo menos 5 caracteres).",
+			"contactDisabledDev": "O formulário só funciona em produção.",
+			"serviceUnavailable": "Não é possível acessar o serviço de contato no momento. Tente novamente ou escreva para mim diretamente.",
+			"sendFailed": "Não foi possível enviar a mensagem. Tente novamente mais tarde ou escreva para mim diretamente.",
+			"unknownError": "Algo deu errado. Por favor, tente novamente."
 		}
 	},
 	"footer": {
-		"allRightsReserved": "Todos os direitos reservados."
+		"colophon": "Composto em Newsreader e JetBrains Mono. Fórmulas compostas com KaTeX.",
+		"source": "Código-fonte"
+	},
+	"notFound": {
+		"code": "Erro 404",
+		"title": "Fora do domínio",
+		"text": "Esta página não existe, ou não existe mais.",
+		"home": "Voltar à página inicial"
 	}
 }

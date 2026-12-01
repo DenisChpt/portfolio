@@ -1,163 +1,210 @@
 {
+	"meta": {
+		"title": "Denis Chaput — Ingenieur für Mathematik und Informatik",
+		"description": "Denis Chaput, Ingenieur für Mathematik und Informatik. GPU-Löser für partielle Differentialgleichungen, Optimierung auf Mannigfaltigkeiten, topologische Datenanalyse und Werkzeuge für die Softwareproduktion.",
+		"pageTitle": "{page} — Denis Chaput"
+	},
+	"a11y": {
+		"skip": "Zum Inhalt springen",
+		"mainNav": "Hauptnavigation",
+		"language": "Sprache",
+		"toDark": "Zum dunklen Design wechseln",
+		"toLight": "Zum hellen Design wechseln",
+		"home": "Denis Chaput, Startseite"
+	},
 	"nav": {
-		"home": "Startseite",
-		"about": "Über mich",
 		"projects": "Projekte",
+		"about": "Über mich",
 		"contact": "Kontakt"
 	},
+	"status": {
+		"in-progress": "in Arbeit",
+		"active": "aktiv",
+		"completed": "abgeschlossen",
+		"archived": "archiviert"
+	},
+	"context": {
+		"personal": "Persönliches Projekt",
+		"thales": "Thales"
+	},
 	"home": {
-		"title": "Willkommen in meinem Portfolio",
-		"subtitle": "Ingenieur für Mathematik und Informatik",
-		"passion": "Spezialisiert auf mathematische Optimierung, künstliche Intelligenz und die Entwicklung innovativer Lösungen.",
-		"terminal": {
-			"commandWhoAmI": "whoami",
-			"developerInfo": "Denis Chaput • Ingenieur für Mathematik und Informatik • Thales",
-			"commandSkills": "skills --list"
+		"kicker": "Ingenieur · Mathematik und Informatik · Paris",
+		"lede": "Ich entwickle numerische Software: GPU-Löser für partielle Differentialgleichungen, Optimierung auf Mannigfaltigkeiten, topologische Datenanalyse. Bei Thales habe ich die Softwareproduktionskette für Projekte mit mehreren Millionen Codezeilen neu aufgebaut.",
+		"ctaProjects": "Projekte ansehen",
+		"ctaContact": "Kontakt aufnehmen",
+		"figureLabel": "Isothermenkarte einer beheizten Platte",
+		"figureCaption": "Die Wärmeleitungsgleichung {formula}, live mit finiten Differenzen gelöst. Bewegen Sie den Zeiger über die Platte oder tippen Sie darauf, um Wärme zuzuführen.",
+		"figureCaptionStatic": "Isothermen einer beheizten Platte: die Wärmeleitungsgleichung {formula}, mit finiten Differenzen gelöst.",
+		"work": "Ausgewählte Arbeiten",
+		"allProjects": "Alle Projekte",
+		"background": "Werdegang",
+		"aboutMore": "Mehr über mich",
+		"contact": "Kontakt",
+		"contactLead": "Fragen, Kooperationen, berufliche Angebote: Am einfachsten ist eine E-Mail. Sie können auch das {form} nutzen.",
+		"contactForm": "Kontaktformular"
+	},
+	"projects": {
+		"title": "Projekte",
+		"lede": "Von numerischem Forschungscode bis zu industriellen Werkzeugen: persönliche Open-Source-Projekte und Arbeiten bei Thales.",
+		"searchLabel": "Suche",
+		"searchPlaceholder": "Name, Thema, Technologie…",
+		"filterLabel": "Technologie",
+		"results": "Ergebnisse: {n}",
+		"clear": "Filter zurücksetzen",
+		"noResults": "Kein Projekt entspricht diesen Filtern.",
+		"groups": {
+			"personal": "Persönliche Projekte · Open Source",
+			"thales": "Industrieprojekte · Thales"
 		},
-		"viewProjects": "Projekte ansehen",
-		"contactMe": "Kontaktiere mich",
-		"featuredProjects": "Hervorgehobene Projekte"
+		"items": {
+			"fluxion": {
+				"title": "Fluxion",
+				"kind": "GPU-Löser für partielle Differentialgleichungen",
+				"summary": "Ein von Grund auf für die GPU ausgelegter Löser für partielle Differentialgleichungen in Rust, der das Backend automatisch zwischen CUDA, ROCm, wgpu und CPU wählt.",
+				"description": "Fluxion ist ein Löser für partielle Differentialgleichungen, der von Anfang an für die GPU konzipiert wurde. Sein Hot Path alloziert keinen Speicher, der Dispatch erfolgt über Enums. Vier Backends werden unterstützt — CUDA, ROCm, wgpu (WGSL-Compute-Shader) und CPU (faer und rayon) — mit einer automatischen Fallback-Kette. Numerisch umfasst er explizite Zeitschrittverfahren (explizites Euler-Verfahren, RK2, RK4, SSP), implizite Verfahren (Crank–Nicolson, BDF, IMEX), Krylov-Löser (CG, BiCGSTAB, GMRES) und Mehrgitter-Vorkonditionierung. Die GPU-Kernel übernehmen Stencil-Operationen, Reduktionen mit Kahan-Summation und fusionierte Operationen.",
+				"figure": "Isothermen einer beheizten Platte, in Ihrem Browser mit einem expliziten Finite-Differenzen-Verfahren berechnet. Fluxion löst diese Problemklasse auf der GPU, in deutlich größerem Maßstab. Bewegen Sie den Zeiger über die Platte, um Wärme zuzuführen."
+			},
+			"synaplex": {
+				"title": "Synaplex",
+				"kind": "Topologische Datenanalyse für neuronale Netze",
+				"summary": "Eine TDA-Engine in Rust mit Python-Bindings: persistente Homologie von Aktivierungsräumen, Gewichtsmatrizen und Verlustlandschaften.",
+				"description": "Synaplex wendet topologische Datenanalyse auf neuronale Netze an. In Rust geschrieben und über PyO3 für Python verfügbar, berechnet es persistente Homologie mittels Kohomologie, konstruiert Vietoris–Rips-Komplexe und analysiert Aktivierungsräume, Gewichtsmatrizen und Verlustlandschaften. Seine Geschwindigkeit beruht auf einer kombinatorischen Kodierung der Simplizes, auf Parallelisierung mit Rayon und auf Algorithmen, die so einfach bleiben, wie es das Problem zulässt.",
+				"figure": "Links: eine verrauschte Stichprobe eines Kreises und ihr Vietoris–Rips-Komplex für einen gegebenen Skalenparameter. Rechts: ihr Persistenz-Barcode, in Ihrem Browser berechnet. Die kurzen H₀-Balken sind Rauschen; der lange H₁-Balken ist das Loch des Kreises."
+			},
+			"riemannopt": {
+				"title": "RiemannOpt",
+				"kind": "Optimierung auf Riemannschen Mannigfaltigkeiten",
+				"summary": "Eine Rust-Bibliothek für Optimierung auf Mannigfaltigkeiten: Riemannsches Gradientenverfahren, Retraktionen und Paralleltransport auf Stiefel-, Grassmann- und SPD-Mannigfaltigkeiten.",
+				"description": "RiemannOpt ist eine Rust-Bibliothek für Optimierungsprobleme, deren Variablen auf einer Mannigfaltigkeit statt in einem flachen Vektorraum liegen. Sie implementiert das Riemannsche Gradientenverfahren, Retraktionen und Paralleltransport, mit gezielter Unterstützung für die Stiefel- und die Grassmann-Mannigfaltigkeit sowie für symmetrische positiv definite Matrizen. Anwendungsgebiete sind maschinelles Lernen, maschinelles Sehen und Signalverarbeitung.",
+				"figure": "Riemannsches Gradientenverfahren auf der Einheitssphäre zur Minimierung von f(x) = xᵀAx. Jeder Schritt folgt dem auf die Tangentialebene projizierten Gradienten, anschließend bringt eine Retraktion den Punkt auf die Sphäre zurück. Die Iterierten konvergieren gegen einen Eigenvektor von A."
+			},
+			"wazuh-ai-assistant": {
+				"title": "Wazuh AI Assistant",
+				"kind": "Cybersicherheits-API mit On-Premise-LLM",
+				"summary": "Eine On-Premise-REST-API, die Wazuh-Sicherheitsberichte mit einem lokal gehosteten Sprachmodell zusammenfasst, unter den Sicherheitsvorgaben von C3.",
+				"description": "Entstanden während meines Praktikums bei Thales Rumänien. Die API analysiert Wazuh-Sicherheitsberichte und fasst sie mit einem Sprachmodell zusammen, das vollständig On-Premise läuft. Der Dienst ist mit Docker containerisiert und unterstützt mehrere Modelle (TinyLlama, Qwen, Mistral 7B). Redis speichert Ergebnisse im Cache, PostgreSQL verwaltet die Konten, Qdrant stellt die Vektorsuche über CVEs bereit und Nginx terminiert TLS. Der gesamte Dienst erfüllt die Sicherheitsanforderungen von C3.",
+				"figure": "Architektur des Dienstes. Alle Komponenten, einschließlich des Sprachmodells, laufen On-Premise; Qdrant durchsucht die CVEs nach Vektorähnlichkeit."
+			},
+			"ci-cd-chain": {
+				"title": "Modulare CI/CD-Kette",
+				"kind": "Softwareproduktion für Projekte mit mehreren Millionen Zeilen",
+				"summary": "Eine modulare Produktionskette, die bei Thales die bisherige ersetzt hat: parallele Builds, inkrementelle Produktion, 20 bis 80 % schnellere Kompilierung.",
+				"description": "Während meines dualen Studiums bei Thales Land & Air Systems habe ich eine modulare Softwareproduktionskette konzipiert und aufgebaut, die die Altlösung ersetzt. Sie ist in Python geschrieben, parallelisiert die Builds, verwaltet Abhängigkeiten je Betriebssystem und Architektur und ist weniger von den CI-Werkzeugen selbst abhängig. Sie bewältigt Projekte mit mehreren Millionen Zeilen, mit vollständiger Rückverfolgbarkeit und Unterstützung mehrerer Plattformen. Die Kompilierzeiten sanken je nach Ausführungsmodus um 20 bis 80 %."
+			},
+			"minepp": {
+				"title": "MinePP",
+				"kind": "Voxel-Engine in C++",
+				"summary": "Eine von Grund auf in C++20 und OpenGL geschriebene Voxel-Spiel-Engine: prozedurales Terrain, Chunks mit Frustum Culling, eigene Physik.",
+				"description": "MinePP ist eine an Minecraft angelehnte Voxel-Engine, von Grund auf in modernem C++ (C++20) mit OpenGL geschrieben. Das Terrain wird prozedural aus Perlin-Rauschen erzeugt und in Chunks mit Frustum Culling unterteilt. Die Engine verfügt über eine eigene Physik-Engine mit AABB-Kollisionserkennung und ein dynamisches Beleuchtungssystem. Die Architektur basiert auf einem Entity–Component–System und erzeugt das Terrain auf mehreren Threads."
+			},
+			"portfolio": {
+				"title": "Diese Website",
+				"kind": "Vue 3 und TypeScript",
+				"summary": "Die Website, die Sie gerade lesen: Formeln beim Build gesetzt, Abbildungen live berechnet, sechs Sprachen einschließlich Arabisch von rechts nach links.",
+				"description": "Erstellt mit Vue 3, TypeScript, Tailwind CSS und Vite. Formeln werden beim Build mit KaTeX gesetzt, sodass keine Mathematikbibliothek an den Browser übertragen wird. Die Abbildungen beruhen auf echten Berechnungen: Die Platte auf der Startseite löst die Wärmeleitungsgleichung, und der Barcode von Synaplex ist eine tatsächliche Berechnung persistenter Homologie. Die Website ist in sechs Sprachen verfügbar, darunter Arabisch mit Layout von rechts nach links, folgt dem hellen oder dunklen Design des Systems und berücksichtigt die Einstellung für reduzierte Bewegung."
+			}
+		}
+	},
+	"project": {
+		"back": "Alle Projekte",
+		"status": "Status",
+		"context": "Kontext",
+		"stack": "Technologien",
+		"source": "Quellcode",
+		"equation": "Zentrale Gleichung",
+		"figure": "Abb.",
+		"previous": "Vorheriges",
+		"next": "Nächstes"
 	},
 	"about": {
 		"title": "Über mich",
-		"description": "Absolvent Ingenieur leidenschaftlich über Mathematik, Informatik und das Lösen komplexer Herausforderungen.",
-		"experience": "Berufserfahrung",
-		"personalInfo": "Beschreibung",
-		"profile": "Profil",
-		"currentPosition": "Aktuelle Position",
-		"location": "Standort",
-		"education": "Ausbildung",
-		"technologies": "Technologien",
-		"programmingLanguages": "Programmiersprachen",
-		"skillLevels": {
+		"lede": "Ingenieur mit Abschluss der Polytech Paris-Saclay (Jahrgang 2025), ausgebildet in einem zweijährigen dualen Studium bei Thales. Ich arbeite an der Schnittstelle von angewandter Mathematik und Softwaretechnik: numerische Methoden, Optimierung und die Werkzeuge, mit denen Code gebaut und ausgeliefert wird.",
+		"facts": {
+			"title": "Titel",
+			"titleValue": "Ingenieur für Mathematik und Informatik",
+			"basedIn": "Standort",
+			"basedInValue": "Paris, Frankreich"
+		},
+		"experienceTitle": "Berufserfahrung",
+		"educationTitle": "Ausbildung",
+		"languagesTitle": "Programmiersprachen",
+		"languagesNote": "Selbsteinschätzung. Zu jeder Sprache sind die Projekte aufgeführt, die sie verwenden.",
+		"fieldsTitle": "Fachgebiete",
+		"present": "heute",
+		"levels": {
 			"expert": "Experte",
-			"advanced": "Fortgeschritten",
-			"intermediate": "Mittel",
-			"beginner": "Grundkenntnisse"
+			"advanced": "fortgeschritten",
+			"intermediate": "mittel",
+			"beginner": "Anfänger"
 		},
-		"educationItems": [
-			{
-				"institution": "Polytech Paris-Saclay",
-				"degree": "Ingenieurstudium - Informatik und Mathematische Ingenieurwissenschaften",
-				"period": "2022 - 2025",
-				"description": "Informatik und Mathematische Ingenieurwissenschaften. Duales Studium bei Thales."
+		"experience": {
+			"thalesLas": {
+				"role": "Entwicklungsingenieur CI/CD",
+				"type": "Duales Studium",
+				"description": "Konzeption und Aufbau einer neuen modularen Softwareproduktionskette als Ersatz für die Altlösung, für Projekte mit mehreren Millionen Zeilen."
 			},
-			{
+			"thalesRomania": {
+				"role": "Entwickler für Cybersicherheit",
+				"type": "Praktikum",
+				"description": "Entwicklung einer On-Premise-REST-API, die Sicherheitsberichte mithilfe eines Sprachmodells automatisch analysiert, gemäß den C3-Anforderungen."
+			}
+		},
+		"education": {
+			"polytech": {
+				"degree": "Ingenieurdiplom — Informatik und mathematisches Ingenieurwesen",
+				"description": "Ingenieurausbildung in Informatik und Mathematik, als duales Studium mit Thales."
+			},
+			"selfStudy": {
 				"institution": "Selbststudium",
-				"degree": "Angewandte Mathematik & Künstliche Intelligenz",
-				"period": "2023 - 2025",
-				"description": "Tiefgreifende autodidaktische Ausbildung in angewandter Mathematik, maschinellem Lernen und künstlicher Intelligenz."
+				"degree": "Angewandte Mathematik und künstliche Intelligenz",
+				"description": "Vertieftes eigenständiges Studium der angewandten Mathematik, des maschinellen Lernens und der künstlichen Intelligenz."
 			}
-		],
-		"experienceItems": [
-			{
-				"company": "Thales Land & Air Systems",
-				"role": "CI/CD Entwicklungsingenieur Auszubildender",
-				"period": "Sept 2023 - Aug 2025",
-				"description": "Entwurf und Implementierung einer neuen modularen Software-Produktionskette, die die veraltete Lösung zur Verwaltung von Multi-Millionen-Zeilen-Projekten ersetzt."
-			},
-			{
-				"company": "Thales Romania",
-				"role": "Cybersicherheit-Entwickler Praktikant",
-				"period": "Juni 2025 - Aug 2025",
-				"description": "Entwicklung einer lokalen REST-API, die ein LLM für die automatische Analyse von Sicherheitsberichten integriert, konform mit C3-Anforderungen."
-			}
-		]
-	},
-	"projects": {
-		"title": "Meine Projekte",
-		"description": "Entdecken Sie meine beruflichen und persönlichen Projekte",
-		"searchPlaceholder": "Projekte suchen...",
-		"noResults": "Keine Projekte gefunden, die Ihren Kriterien entsprechen.",
-		"clearFilters": "Filter löschen",
-		"viewProject": "Projekt ansehen",
-		"viewLiveDemo": "Live-Demo ansehen",
-		"viewSource": "Quellcode ansehen",
-		"technologiesUsed": "Verwendete Technologien",
-		"projectStatus": "Projektstatus",
-		"projectOverview": "Projektübersicht",
-		"status": {
-			"active": "Aktiv",
-			"completed": "Abgeschlossen",
-			"in-progress": "In Bearbeitung",
-			"archived": "Archiviert",
-			"maintenance": "Wartung"
 		},
-		"items": [
-			{
-				"id": 8,
-				"title": "Fluxion - GPU-PDE-Löser",
-				"description": "GPU-first PDE-Löser in Rust mit allokationsfreiem Hot Path und automatischer Backend-Auswahl. Unterstützt CUDA, ROCm, wgpu und CPU-Backends mit fortgeschrittenen impliziten/expliziten Lösern.",
-				"longDescription": "Fluxion ist ein hochperformanter PDE-Löser in Rust, der für GPU-first-Berechnung konzipiert wurde. Er verfügt über einen allokationsfreien Hot Path mit Enum-Dispatch für maximale Leistung. Der Löser unterstützt mehrere Backends (CUDA, ROCm, wgpu über WGSL-Compute-Shader und CPU über faer+rayon) mit automatischer Fallback-Kette. Er umfasst explizite Zeitschrittverfahren (Forward Euler, RK2/RK4, SSP), implizite Löser (Crank-Nicolson, BDF, IMEX), Krylov-Lineargleichungslöser (CG, BiCGSTAB, GMRES) und Mehrgitter-Vorkonditionierung. GPU-Kernel verarbeiten Stencil-Operationen, Reduktionen mit Kahan-Summation und fusionierte Rechenoperationen."
-			},
-			{
-				"id": 1,
-				"title": "Modulare CI/CD-Produktionskette",
-				"description": "Neue modulare Software-Produktionskette, die die veraltete Lösung ersetzt. Python-Architektur ermöglicht parallele Kompilierung, inkrementelle Produktion und verbesserte Autonomie von CI-Tools.",
-				"longDescription": "Während meiner Ausbildung bei Thales habe ich eine modulare CI/CD-Produktionskette entworfen und implementiert, die die veraltete Lösung ersetzt. Diese neue Python-Architektur ermöglicht Build-Parallelisierung, optimierte Abhängigkeitsverwaltung pro OS/Architektur und verbessert die Autonomie von Continuous-Integration-Tools. Das System verwaltet große Projekte mit vollständiger Nachverfolgbarkeit und Multi-Platform-Support. Ergebnisse: signifikante Verbesserung der Kompilierungszeiten mit Gewinnen von 20% bis 80% je nach Ausführungsmodus."
-			},
-			{
-				"id": 2,
-				"title": "RiemannOpt - Riemannsche Optimierungsbibliothek",
-				"description": "Hochperformante Rust-Bibliothek für die Optimierung auf Riemannschen Mannigfaltigkeiten. Implementierung geodätischer Gradientenabstieg und Retraktionsalgorithmen für maschinelles Lernen.",
-				"longDescription": "RiemannOpt ist eine in Rust entwickelte Optimierungsbibliothek, spezialisiert auf Optimierungsverfahren auf Riemannschen Mannigfaltigkeiten. Sie implementiert hochmoderne Algorithmen wie Riemannschen Gradientenabstieg, Retraktionsverfahren und Paralleltransport. Die Bibliothek bietet außergewöhnliche Performance dank Rust und findet Anwendung in maschinellem Lernen, Computer Vision und Signalverarbeitung. Sie enthält Optimierungen für Grassmann- und Stiefel-Mannigfaltigkeiten sowie SPD-Matrizen."
-			},
-			{
-				"id": 3,
-				"title": "MinePP - Minecraft-Klon in C++",
-				"description": "Voxel-Spielengine von Grund auf in modernem C++ mit OpenGL entwickelt. Prozedurale Geländegenerierung, optimiertes Chunk-System und benutzerdefinierte Physik-Engine.",
-				"longDescription": "MinePP ist ein Minecraft-Klon, der vollständig in modernem C++ (C++20) entwickelt wurde und OpenGL für 3D-Rendering verwendet. Das Projekt implementiert ein Chunk-System mit Frustum-Culling, prozedurale Geländegenerierung via Perlin-Rauschen, eine benutzerdefinierte Physik-Engine mit AABB-Kollisionserkennung und ein dynamisches Beleuchtungssystem. Die Architektur ist erweiterbar mit einem ECS (Entity Component System) und unterstützt Multithreading für die Geländegenerierung."
-			},
-			{
-				"id": 4,
-				"title": "Wazuh AI Assistant - Cybersicherheits-API",
-				"description": "On-Premise REST-API, die ein LLM zur Synthese von Wazuh-Berichten integriert. Containerisierte Lösung, die C3-Sicherheitsbeschränkungen erfüllt und Multi-Modell-Support bietet.",
-				"longDescription": "Während meines Praktikums in Rumänien bei Thales entwickelt, besteht dieses Projekt aus einer sicheren REST-API, die automatische Analyse und Synthese von Wazuh-Sicherheitsberichten über ein lokal gehostetes LLM ermöglicht. Die vollständig mit Docker containerisierte Lösung unterstützt mehrere Modelle (TinyLlama, Qwen, Mistral 7B) und integriert Redis-Cache für Performance-Optimierung. Die Architektur umfasst PostgreSQL für Kontoverwaltung, Qdrant für Vektorsuche in CVEs und Nginx für TLS-Terminierung. Konform mit C3-Sicherheitsanforderungen."
-			},
-			{
-				"id": 5,
-				"title": "Synaplex - TDA-Engine für neuronale Netze",
-				"description": "Hochperformante Topologische Datenanalyse-Engine für neuronale Netze, geschrieben in Rust mit Python-Bindings. Optimierte Algorithmen für persistente Homologie-Berechnung und Analyse neuronaler Netze.",
-				"longDescription": "Synaplex ist eine hochperformante Topologische Datenanalyse (TDA) Engine, die für die Analyse neuronaler Netze entwickelt wurde. Geschrieben in Rust mit Python-Bindings über PyO3, bietet sie optimierte Algorithmen für persistente Homologie-Berechnung via Kohomologie, Vietoris-Rips Simplizialkomplex-Konstruktion und topologische Analyse neuronaler Netze (Aktivierungsräume, Gewichtsmatrizen, Verlustlandschaften). Das System setzt auf Effizienz durch kombinatorische Kodierung, parallele Verarbeitung mit Rayon und optimierte Algorithmen, die unnötige Komplexität vermeiden."
-			},
-			{
-				"id": 6,
-				"title": "Persönliches Portfolio",
-				"description": "Moderne Portfolio-Website entwickelt mit Vue 3 und TypeScript. Responsives Design, flüssige Animationen und mehrsprachiger Support.",
-				"longDescription": "Persönliches Portfolio entwickelt mit den neuesten Webtechnologien. Verwendet Vue 3 mit Composition API, TypeScript für starke Typisierung und Pinia für Zustandsverwaltung. Das Design ist vollständig responsiv mit Tailwind CSS, enthält benutzerdefinierte Animationen und mehrsprachigen Support (i18n) für 6 Sprachen. Optimiert für Performance mit Lazy Loading und Code Splitting."
-			}
+		"fields": [
+			"Partielle Differentialgleichungen und numerische Methoden",
+			"Optimierung auf Riemannschen Mannigfaltigkeiten",
+			"Topologische Datenanalyse",
+			"GPU-Computing",
+			"Industrielles CI/CD",
+			"On-Premise-Sprachmodelle und Sicherheit"
 		]
 	},
 	"contact": {
-		"title": "Kontaktiere mich",
-		"subtitle": "Zögere nicht, mich bei Fragen, Kooperationsmöglichkeiten oder einfach nur zum Hallo sagen zu kontaktieren!",
-		"getInTouchTitle": "Kontakt aufnehmen",
-		"getInTouch": "Ich werde mich so schnell wie möglich bei dir melden.",
-		"emailLabel": "E-Mail",
-		"locationLabel": "Standort",
-		"locationValue": "Paris, Frankreich",
-		"connectWithMe": "Vernetze dich mit mir",
-		"sendMessageTitle": "Schreib mir eine Nachricht",
-		"name": "Name",
-		"namePlaceholder": "Dein Name",
+		"title": "Kontakt",
+		"lede": "Fragen, Kooperationen oder berufliche Angebote: Schreiben Sie mir direkt oder nutzen Sie das Formular. Ich antworte so bald wie möglich.",
 		"email": "E-Mail",
-		"emailPlaceholder": "deine.email{'@'}beispiel.com",
+		"location": "Standort",
+		"locationValue": "Paris, Frankreich",
+		"copy": "Kopieren",
+		"copied": "Kopiert",
+		"formTitle": "Nachricht senden",
+		"name": "Name",
+		"emailField": "Ihre E-Mail-Adresse",
 		"message": "Nachricht",
-		"messagePlaceholder": "Deine Nachricht...",
-		"send": "Nachricht senden",
-		"sending": "Wird gesendet...",
-		"messageSent": "Nachricht erfolgreich gesendet!",
+		"honeypot": "Dieses Feld leer lassen",
+		"send": "Senden",
+		"sending": "Wird gesendet…",
+		"successTitle": "Nachricht gesendet.",
+		"successText": "Vielen Dank. Ich antworte an die angegebene Adresse.",
+		"another": "Weitere Nachricht schreiben",
 		"errors": {
-			"invalidName": "Bitte geben Sie einen gültigen Namen ein (mindestens 2 Zeichen)",
-			"invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-			"invalidMessage": "Bitte geben Sie eine Nachricht ein (mindestens 5 Zeichen)",
-			"contactDisabledDev": "Das Kontaktformular funktioniert nur in der Produktion.",
-			"serviceUnavailable": "Der Kontaktdienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut.",
-			"sendFailed": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-			"unknownError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+			"invalidName": "Bitte geben Sie Ihren Namen ein (mindestens 2 Zeichen).",
+			"invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+			"invalidMessage": "Bitte schreiben Sie eine Nachricht (mindestens 5 Zeichen).",
+			"contactDisabledDev": "Das Formular funktioniert nur in der Produktionsumgebung.",
+			"serviceUnavailable": "Der Kontaktdienst ist derzeit nicht erreichbar. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt.",
+			"sendFailed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie mir direkt.",
+			"unknownError": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
 		}
 	},
 	"footer": {
-		"allRightsReserved": "Alle Rechte vorbehalten."
+		"colophon": "Gesetzt in Newsreader und JetBrains Mono. Formeln mit KaTeX gesetzt.",
+		"source": "Quellcode"
+	},
+	"notFound": {
+		"code": "Fehler 404",
+		"title": "Außerhalb des Definitionsbereichs",
+		"text": "Diese Seite existiert nicht oder nicht mehr.",
+		"home": "Zurück zur Startseite"
 	}
 }

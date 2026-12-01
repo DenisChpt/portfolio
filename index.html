@@ -1,31 +1,55 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-    <meta name="theme-color" content="#0F1425" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="description" content="Denis Chaput - Mathematics and Computer Science Engineer Portfolio" />
-    <title>Denis Chaput - Portfolio</title>
-    <style>
-      html {
-        background-color: #090A0F;
-        -webkit-tap-highlight-color: transparent;
-        -webkit-touch-callout: none;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-      body {
-        touch-action: manipulation;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<html lang="en" dir="ltr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Denis Chaput — Mathematics & computer science engineer</title>
+		<meta
+			name="description"
+			content="Denis Chaput, engineer in mathematics and computer science. GPU solvers for partial differential equations, optimization on manifolds, topological data analysis and software production tooling."
+		/>
+		<meta name="author" content="Denis Chaput" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#f3efe6" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Denis Chaput" />
+		<meta property="og:title" content="Denis Chaput — Mathematics & computer science engineer" />
+		<meta
+			property="og:description"
+			content="GPU solvers for partial differential equations, optimization on manifolds, topological data analysis and software production tooling."
+		/>
+		<meta property="og:url" content="https://denischpt-portfolio.fr/" />
+		<meta property="og:image" content="https://denischpt-portfolio.fr/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Apply the theme before the first paint, so there is no flash of the wrong one -->
+		<script>
+			try {
+				var t = localStorage.getItem('theme')
+				if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+				document.documentElement.dataset.theme = t
+			} catch (e) {}
+		</script>
+		<style>
+			html { background: #f3efe6 }
+			html[data-theme='dark'] { background: #131210 }
+		</style>
+	</head>
+	<body>
+		<div id="app"></div>
+		<noscript>
+			<p style="font: 18px/1.6 Georgia, serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem">
+				Denis Chaput — Mathematics &amp; computer science engineer. This site needs JavaScript;
+				the source is on <a href="https://github.com/DenisChpt/portfolio">GitHub</a>.
+			</p>
+		</noscript>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
 </html>

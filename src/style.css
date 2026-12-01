@@ -1,125 +1,311 @@
-@import './assets/css/tokens.css';
-@import './assets/css/mobile.css';
-@import './app.css';
+@import 'tailwindcss';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import '@fontsource-variable/noto-naskh-arabic/index.css';
+@import 'katex/dist/katex.min.css';
+
+/*
+ * Design language: a printed technical document. Warm paper, ink, one red accent used sparingly,
+ * a serif for reading and a monospace for metadata. No gradients, no glass, no glow.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+	--color-*: initial;
+	--color-paper: var(--paper);
+	--color-raised: var(--raised);
+	--color-ink: var(--ink);
+	--color-soft: var(--soft);
+	--color-mute: var(--mute);
+	--color-rule: var(--rule);
+	--color-rule-strong: var(--rule-strong);
+	--color-accent: var(--accent);
+
+	--font-*: initial;
+	--font-serif: 'Newsreader Variable', 'Noto Naskh Arabic Variable', ui-serif, Georgia, serif;
+	--font-mono: 'JetBrains Mono Variable', 'Noto Naskh Arabic Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--breakpoint-xs: 30rem;
+
+	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
 
 @layer base {
-	body {
-		@apply antialiased;
-		background: transparent !important;
-		color: rgb(var(--color-text));
-		font-family: var(--font-sans);
-		min-height: 100vh;
-		min-height: -webkit-fill-available;
+	/* Text colours all pass WCAG AA on both backgrounds (mute ≥ 4.6:1, accent ≥ 4.8:1) */
+	:root {
+		color-scheme: light;
+		--paper: #f3efe6;
+		--raised: #ebe5d8;
+		--ink: #1c1a17;
+		--soft: #48443c;
+		--mute: #6b655a;
+		--rule: #d5cdbd;
+		--rule-strong: #a69c89;
+		--accent: #b03a1c;
 	}
 
-	#app {
-		background: transparent !important;
-		overflow-x: hidden;
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--paper: #131210;
+		--raised: #1c1a17;
+		--ink: #ebe6db;
+		--soft: #bcb5a7;
+		--mute: #958e80;
+		--rule: #2e2b26;
+		--rule-strong: #5a554b;
+		--accent: #f07a52;
 	}
 
 	html {
-		scroll-behavior: smooth;
+		background-color: var(--paper);
+		color: var(--ink);
+		font-family: var(--font-serif);
+		font-optical-sizing: auto;
+		font-kerning: normal;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		-webkit-text-size-adjust: 100%;
+		scrollbar-gutter: stable;
 	}
 
-	::-webkit-scrollbar {
-		width: 8px;
-		height: 8px;
+	body {
+		font-size: 1.125rem;
+		line-height: 1.6;
+		min-height: 100dvh;
 	}
 
-	::-webkit-scrollbar-track {
-		background-color: rgb(17 24 39 / 0.5);
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-weight: 400;
+		text-wrap: balance;
 	}
 
-	::-webkit-scrollbar-thumb {
-		background-color: rgb(99 102 241 / 0.5);
-		border-radius: 0.25rem;
+	p,
+	li,
+	dd {
+		text-wrap: pretty;
 	}
 
-	::-webkit-scrollbar-thumb:hover {
-		background-color: rgb(99 102 241 / 0.7);
-	}
-
-	:focus {
-		outline: 2px solid rgba(var(--color-primary), 0.5);
-		outline-offset: 2px;
-	}
-
-	:focus:not(:focus-visible) {
-		outline: none;
+	::selection {
+		background-color: color-mix(in oklab, var(--accent) 24%, transparent);
 	}
 
 	:focus-visible {
-		outline: 2px solid rgba(var(--color-primary), 0.5);
-		outline-offset: 2px;
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 1px;
 	}
 
-	a, button {
-		min-height: 44px;
-		min-width: 44px;
-		@apply inline-flex items-center justify-center;
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
 	}
 
-	button, a {
-		-webkit-user-select: none;
-		user-select: none;
-	}
-
-	@media (max-width: 640px) {
-		p {
-			line-height: 1.7;
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
 		}
 	}
 }
 
 @layer components {
-	.section {
-		@apply min-h-screen py-16 sm:py-24 px-4 sm:px-6 lg:px-8 flex items-center relative overflow-hidden;
-		background: transparent;
-		overflow-x: hidden;
+	/* Page frame: one measure for every page, with a narrow margin column on large screens */
+	.frame {
+		width: 100%;
+		max-width: 76rem;
+		margin-inline: auto;
+		padding-inline: clamp(1.25rem, 4vw, 3rem);
 	}
 
-	.container {
-		@apply max-w-7xl mx-auto relative z-10;
+	/* Margin column + content column, the layout of a technical report */
+	.sheet {
+		display: grid;
+		gap: 0.75rem 3rem;
 	}
 
-	.input {
-		@apply w-full px-4 py-3 sm:py-2 min-h-[48px] rounded-lg border border-white/20 bg-white/5 text-white text-base;
-		@apply focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent;
-		@apply transition-all duration-200;
-		-webkit-appearance: none;
-		-moz-appearance: none;
-		appearance: none;
+	@media (width >= 64rem) {
+		.sheet {
+			grid-template-columns: 13rem minmax(0, 1fr);
+		}
 	}
 
-	.gradient-text {
-		@apply text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-indigo-500;
+	/* Small monospace metadata: dates, section numbers, statuses */
+	.meta {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		letter-spacing: 0;
+		color: var(--mute);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Monospace has no Arabic glyphs, and its wide spaces break Arabic words apart */
+	:lang(ar) .meta {
+		font-family: var(--font-serif);
+		font-size: 0.9375rem;
+	}
+
+	/* Underlined text link, accent on hover */
+	.link {
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: var(--rule-strong);
+		transition:
+			color 150ms,
+			text-decoration-color 150ms;
+	}
+
+	.link:hover {
+		color: var(--accent);
+		text-decoration-color: currentColor;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
+		min-height: 2.875rem;
+		padding: 0.55rem 1.15rem;
+		border: 1px solid var(--ink);
+		border-radius: 2px;
+		font-size: 1.0625rem;
+		line-height: 1.2;
+		transition:
+			background-color 150ms,
+			color 150ms,
+			border-color 150ms;
+	}
+
+	.btn-primary {
+		background-color: var(--ink);
+		color: var(--paper);
+	}
+
+	.btn-primary:hover {
+		background-color: var(--accent);
+		border-color: var(--accent);
+	}
+
+	.btn-quiet {
+		color: var(--ink);
+	}
+
+	.btn-quiet:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.btn:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	/* Arrows point the reading direction */
+	[dir='rtl'] .flip-rtl {
+		transform: scaleX(-1);
+	}
+
+	/* Long-form text */
+	.prose {
+		max-width: 38rem;
+		font-size: 1.1875rem;
+		line-height: 1.65;
+		color: var(--soft);
+		font-variant-numeric: oldstyle-nums;
+	}
+
+	/* Arabic script needs more room between lines */
+	:lang(ar) .prose,
+	:lang(ar) p {
+		line-height: 1.8;
+	}
+
+	.prose > * + * {
+		margin-top: 1em;
+	}
+
+	.field {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0.65rem 0.85rem;
+		background-color: var(--paper);
+		border: 1px solid var(--mute);
+		border-radius: 2px;
+		color: var(--ink);
+		font-size: 1.0625rem;
+		transition: border-color 150ms;
+	}
+
+	.field::placeholder {
+		color: var(--mute);
+		opacity: 1;
+	}
+
+	.field:hover {
+		border-color: var(--soft);
+	}
+
+	.field:focus-visible {
+		outline-offset: 0;
+		border-color: var(--accent);
+	}
+
+	.field[aria-invalid='true'] {
+		border-color: var(--accent);
 	}
 }
 
+/*
+ * Formulas. KaTeX's stylesheet is not in a cascade layer, so these overrides are not either.
+ * Slightly smaller than KaTeX's default to sit with Newsreader, never wrapped, always left to right.
+ */
+.formula .katex {
+	font-size: 1.08em;
+	white-space: nowrap;
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+.formula .katex-display {
+	margin: 0;
+	text-align: start;
+}
+
+.formula .katex-display > .katex {
+	text-align: start;
+	font-size: 1.15em;
+}
+
 @layer utilities {
-	/*
-	 * Fade only: each page's content already slides in with GSAP, and moving the whole page
-	 * here as well made it jump at the moment of the click. Kept short because with
-	 * mode="out-in" both phases run back to back on every navigation.
-	 */
-	.page-enter-active {
-		transition: opacity 0.25s ease-out;
+	/* First-load entrance, staggered with --i on each element */
+	.rise {
+		animation: rise 700ms var(--ease-out-quart) both;
+		animation-delay: calc(var(--i, 0) * 70ms + 60ms);
 	}
 
-	.page-leave-active {
-		transition: opacity 0.15s ease-in;
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.6rem);
+		}
 	}
+}
 
-	.page-enter-from,
-	.page-leave-to {
-		opacity: 0;
-	}
-
-	.flex-center {
-		@apply flex items-center justify-center;
-	}
-
-	.absolute-center {
-		@apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
-	}
+/* Labels drawn over lines in figures: a halo of paper keeps them legible */
+.halo {
+	stroke: var(--paper);
+	stroke-width: 3.5px;
+	stroke-linejoin: round;
+	paint-order: stroke;
 }

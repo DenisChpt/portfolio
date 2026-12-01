@@ -43,7 +43,12 @@ export default async function handler(req, res) {
     })
   }
 
-  const { name, email, message } = req.body
+  const { name, email, message, website } = req.body || {}
+
+  // Honeypot: the hidden "website" field is only ever filled in by bots. Pretend it worked.
+  if (website) {
+    return res.status(200).json({ success: true })
+  }
 
   // Input validation
   if (!name || name.trim().length < 2) {
@@ -74,7 +79,7 @@ export default async function handler(req, res) {
   const sanitizedMessage = message.trim().substring(0, 2000)
 
   // Get user IP for logging (Vercel provides this)
-  const userIp = req.headers['x-forwarded-for'] || req.connection.remoteAddress
+  const userIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress
 
   // Create Discord embed
   const embed = {

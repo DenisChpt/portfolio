@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #f3efe6 } .l { fill: none; stroke: #1c1a17; stroke-width: 3.2 } .a { fill: #b03a1c }
+    @media (prefers-color-scheme: dark) { .bg { fill: #131210 } .l { stroke: #ebe6db } .a { fill: #f07a52 } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <ellipse class="l" cx="30.5" cy="33.5" rx="22" ry="16.5" transform="rotate(-20 30.5 33.5)"/>
+  <ellipse class="l" cx="31.5" cy="32.5" rx="12.5" ry="9" transform="rotate(-20 31.5 32.5)"/>
+  <circle class="a" cx="32.5" cy="31.5" r="4.6"/>
+</svg>

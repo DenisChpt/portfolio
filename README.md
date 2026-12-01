@@ -1,97 +1,53 @@
-# Denis Chaput - Portfolio
+# Denis Chaput — Portfolio
 
-A modern, responsive portfolio website highlighting the projects I’ve worked on and my professional path.
+Personal site of Denis Chaput, engineer in mathematics and computer science. It is designed like a printed
+technical report: paper and ink colours, a serif for reading, a monospace for metadata, and one figure per
+project computed from a real algorithm.
 
-## Features
+## What is on it
 
-- **Multi-language Support**: Available in 6 languages (English, French, German, Spanish, Portuguese, Arabic)
-- **Responsive Design**: Optimized for all devices and screen sizes
-- **Interactive Animations**: Smooth GSAP-powered animations and particle effects
-- **Project Showcase**: Dynamic filtering and detailed project presentations
+- **A live figure on the home page**: the 2D heat equation solved in the browser (explicit five-point
+  scheme), drawn as isotherms with marching squares. The pointer heats the plate.
+- **One page per project** (`/projects/<slug>`). A figure appears only where it explains something the
+  text cannot: the heated plate (Fluxion), a persistence barcode from real Vietoris–Rips persistent
+  homology (Synaplex), Riemannian gradient descent on the sphere (RiemannOpt), the service architecture
+  (Wazuh AI Assistant). Only the mathematical projects show a key equation. Project lists stay text only.
+- **Formulas typeset at build time** with KaTeX (a Vite plugin), so no maths library ships to the browser.
+- **Six languages** (English, French, German, Spanish, Portuguese, Arabic in right-to-left layout), detected
+  from the browser and remembered.
+- **Light and dark themes** following the system, with a toggle; reduced-motion respected everywhere.
+- **Accessible**: keyboard navigation, skip link, visible focus, WCAG AA contrast, form errors tied to
+  their fields. Checked with axe-core (no violations).
 
-## Technologies
+## Stack
 
-### Core
-- **Vue 3** - Progressive JavaScript framework with Composition API
-- **TypeScript** - Type-safe development
-- **Vite** - Next-generation frontend tooling
+Vue 3 (Composition API, `<script setup>`) · TypeScript · Vite 8 · Tailwind CSS 4 · Vue Router 5 · Vue I18n 11 ·
+KaTeX (build time) · self-hosted fonts via Fontsource (Newsreader, JetBrains Mono, Noto Naskh Arabic).
 
-### UI/UX
-- **Tailwind CSS** - Utility-first CSS framework
-- **GSAP** - Professional-grade animation library
-- **Canvas API** - Custom particle animation system
+## Getting started
 
-### State & Routing
-- **Pinia** - Vue.js state management
-- **Vue Router** - Official router for Vue.js
-- **Vue i18n** - Internationalization plugin
-
-## Getting Started
-
-### Prerequisites
-- Node.js 24.x (LTS, same version as the Vercel deployment)
-- npm 12.x or higher
-
-### Installation
+Requires Node.js 24.x (the version used on Vercel).
 
 ```bash
-# Clone the repository
-git clone https://github.com/DenisChpt/portfolio.git
-
-# Navigate to project directory
-cd portfolio
-
-# Install dependencies
 npm install
-
-# Copy environment variables template
-cp .env.example .env
-
-# Edit .env file and add your Discord webhook URL (optional, for contact form)
-# VITE_DISCORD_WEBHOOK_URL=your_discord_webhook_url_here
+cp .env.example .env   # public contact details: VITE_EMAIL, VITE_GITHUB_USERNAME, VITE_LINKEDIN_USERNAME
+npm run dev            # http://localhost:5173
+npm run build          # type check (vue-tsc) + production build
+npm run preview        # serve the build on http://localhost:4173
 ```
 
-### Development
+The contact form posts to the Vercel function `api/contact.js`, which forwards messages to a Discord webhook.
+Set `DISCORD_WEBHOOK_URL` in the Vercel project settings (never in `.env`). The form is disabled in development.
 
-```bash
-# Start development server
-npm run dev
+## Editing content
 
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-
-## Configuration
-
-### Environment Variables
-The portfolio uses environment variables for the contact form. Create a `.env` file based on `.env.example`:
-
-```bash
-# Discord Webhook for Contact Form (used by Express server)
-DISCORD_WEBHOOK_URL=your_discord_webhook_url_here
-
-# Server configuration
-SERVER_PORT=3001
-
-# API URL for production (optional)
-# VITE_API_URL=https://your-server.com/api/contact
-
-# Contact Information (public but centralized)
-VITE_EMAIL=your.email@example.com
-VITE_GITHUB_USERNAME=your-github-username
-VITE_LINKEDIN_USERNAME=your-linkedin-username
-```
-
-## Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
+| What | Where |
+| --- | --- |
+| Project metadata (slug, stack, status, links, home-page rank `featured`, optional `formula` and `figure`) | `src/content/projects.ts` |
+| Project texts (title, summary, description, figure caption) | `src/i18n/locales/*.json` → `projects.items.<slug>` |
+| Formulas (TeX) | `src/content/formulas.ts` (restart the dev server after editing) |
+| Experience, education, languages | `src/content/career.ts` + `about.*` in the locale files |
+| Figures | `src/components/figures/` (project pages only), the home simulation in `src/components/HeatField.vue`; computations in `src/lib/` |
 
 ## License
 
