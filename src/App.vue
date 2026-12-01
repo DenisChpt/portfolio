@@ -1,49 +1,52 @@
 <script setup lang="ts">
-import { ref, defineAsyncComponent } from 'vue'
-import Navigation from './components/Navigation.vue'
-import Footer from './components/Footer.vue'
-import AnimatedBackground from './components/AnimatedBackground.vue'
-import { STORAGE_KEYS } from './constants/app.constants'
-import { flushPendingScroll } from './router'
+import { watchEffect } from 'vue'
+import { useI18n } from 'vue-i18n'
+import SiteHeader from '@/components/SiteHeader.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
+import { flushPendingScroll } from '@/router'
 
-// The intro screen is only shown once per browser session: reloads and returning visits go straight in
-const hasSeenIntro = (() => {
-	try {
-		return sessionStorage.getItem(STORAGE_KEYS.INTRO_SEEN) === '1'
-	} catch {
-		return false
-	}
-})()
+const { t } = useI18n()
 
-// Loaded on demand so returning visitors don't download it
-const Loader = defineAsyncComponent(() => import('./components/Loader.vue'))
-
-const isLoading = ref(!hasSeenIntro)
-
-const handleLoadingComplete = () => {
-	isLoading.value = false
-	try {
-		sessionStorage.setItem(STORAGE_KEYS.INTRO_SEEN, '1')
-	} catch { /* sessionStorage unavailable */ }
-}
+watchEffect(() => {
+	document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
+})
 </script>
 
 <template>
-	<AnimatedBackground />
+	<a
+		href="#main"
+		class="fixed start-4 top-4 z-50 -translate-y-24 bg-ink px-4 py-3 text-paper transition-transform focus-visible:translate-y-0"
+	>
+		{{ t('a11y.skip') }}
+	</a>
 
-	<Loader v-if="isLoading" @loading-complete="handleLoadingComplete" />
-
-	<div v-if="!isLoading" class="min-h-screen flex flex-col">
-		<Navigation />
-
-		<main class="flex-grow">
-			<router-view v-slot="{ Component }">
-				<transition name="page" mode="out-in" @after-leave="flushPendingScroll">
-					<component :is="Component" />
-				</transition>
-			</router-view>
+	<div class="flex min-h-dvh flex-col">
+		<SiteHeader />
+		<main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+			<RouterView v-slot="{ Component, route }">
+				<Transition name="page" mode="out-in" @after-leave="flushPendingScroll">
+					<component :is="Component" :key="route.path" />
+				</Transition>
+			</RouterView>
 		</main>
-
-		<Footer />
+		<SiteFooter />
 	</div>
 </template>
+
+<style>
+.page-enter-active {
+	transition:
+		opacity 0.28s ease-out,
+		transform 0.28s var(--ease-out-quart);
+}
+.page-leave-active {
+	transition: opacity 0.14s ease-in;
+}
+.page-enter-from {
+	opacity: 0;
+	transform: translateY(0.5rem);
+}
+.page-leave-to {
+	opacity: 0;
+}
+</style>
